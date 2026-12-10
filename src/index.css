@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   Under-The-Cover Design Tokens
+   ========================================================================== */
+:root {
+  --surface-canvas: #f8fafc;      /* slate-50 */
+  --surface-card: #ffffff;        /* white */
+  --surface-elevated: #ffffff;    /* white */
+  --surface-inset: #f1f5f9;       /* slate-100 */
+
+  --border-subtle: #e2e8f0;       /* slate-200 */
+  --border-strong: #cbd5e1;       /* slate-300 */
+
+  --text-primary: #0f172a;        /* slate-900 */
+  --text-secondary: #475569;      /* slate-600 */
+  --text-muted: #64748b;          /* slate-500 */
+
+  --radius-card: 1rem;            /* 16px */
+  --radius-modal: 1.5rem;         /* 24px */
+  --radius-control: 0.75rem;      /* 12px */
+}
+
+.dark {
+  --surface-canvas: #020617;      /* slate-950 */
+  --surface-card: #0f172a;        /* slate-900 */
+  --surface-elevated: #0f172a;    /* slate-900 */
+  --surface-inset: #020617;       /* slate-950 */
+
+  --border-subtle: #1e293b;       /* slate-800 */
+  --border-strong: #334155;       /* slate-700 */
+
+  --text-primary: #f8fafc;        /* slate-50 */
+  --text-secondary: #cbd5e1;      /* slate-300 */
+  --text-muted: #94a3b8;          /* slate-400 */
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100dvh;
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* ==========================================================================
+   Shared Interaction & Layout Utilities
+   ========================================================================== */
+.safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.ui-focus {
+  outline: none;
+}
+.ui-focus:focus-visible {
+  box-shadow: 0 0 0 2px var(--surface-canvas), 0 0 0 4px #f59e0b;
+}
+
+.ui-pressable {
+  transition: transform 120ms ease, background-color 150ms ease, border-color 150ms ease, color 150ms ease, opacity 150ms ease;
+}
+.ui-pressable:active:not(:disabled) {
+  transform: scale(0.98);
+}
