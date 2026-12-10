@@ -199,7 +199,7 @@ export const SetupView: React.FC = () => {
                 selected={player.selectedForGame}
                 onToggle={() => togglePlayerSelection(player.id)}
                 onDismiss={() => setPlayerToDelete(player)}
-                dismissLabel={`Remove ${player.name}`}
+                dismissLabel={t('removePlayerAria', { name: player.name })}
               />
             ))}
           </div>
@@ -259,8 +259,8 @@ export const SetupView: React.FC = () => {
               onIncrement={() => adjustRole('undercoverCount', 1)}
               disableDecrement={effectiveRoles.undercoverCount <= 0}
               disableIncrement={effectiveRoles.undercoverCount >= maxImpostors}
-              decrementLabel="Decrease undercover"
-              incrementLabel="Increase undercover"
+              decrementLabel={t('decreaseRoleAria', { role: t('undercover') })}
+              incrementLabel={t('increaseRoleAria', { role: t('undercover') })}
             />
           </div>
 
@@ -276,8 +276,8 @@ export const SetupView: React.FC = () => {
               onIncrement={() => adjustRole('mrWhiteCount', 1)}
               disableDecrement={effectiveRoles.mrWhiteCount <= 0}
               disableIncrement={effectiveRoles.mrWhiteCount >= maxImpostors}
-              decrementLabel="Decrease Mr. White"
-              incrementLabel="Increase Mr. White"
+              decrementLabel={t('decreaseRoleAria', { role: t('mrWhite') })}
+              incrementLabel={t('increaseRoleAria', { role: t('mrWhite') })}
             />
           </div>
         </div>

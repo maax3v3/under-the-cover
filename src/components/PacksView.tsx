@@ -192,7 +192,7 @@ export const PacksView: React.FC = () => {
     const parsedList = parseFileContent(content, file.name);
     if (parsedList.length === 0) {
       setFileParsedPairs([]);
-      setFileStatus('0 pairs found');
+      setFileStatus(t('noPairsFoundInFile'));
       return;
     }
 
@@ -213,7 +213,8 @@ export const PacksView: React.FC = () => {
     if (importPreview.unique.length === 0) return;
 
     if (importTargetPackId === '__new__') {
-      const name = importNewPackName.trim() || `Custom Pack ${customPacks.length + 1}`;
+      const name =
+        importNewPackName.trim() || t('defaultCustomPackName', { n: customPacks.length + 1 });
       createCustomPack(name, importNewPackLang, importPreview.unique);
     } else {
       addPairsToPack(importTargetPackId, importPreview.unique);
